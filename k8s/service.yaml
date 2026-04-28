@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: library-app-service
+spec:
+  type: NodePort  # Can be LoadBalancer if running on AWS EKS
+  selector:
+    app: library-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+      nodePort: 30005 # Accessible externally via NodeIP:30005

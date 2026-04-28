@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: library-app-deployment
+  labels:
+    app: library-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: library-app
+  template:
+    metadata:
+      labels:
+        app: library-app
+    spec:
+      containers:
+      - name: library-app-container
+        image: library-management-system:latest  # Use your dockerhub repo if pushing remotely!
+        imagePullPolicy: IfNotPresent            # Uses local image if present
+        ports:
+        - containerPort: 5000
